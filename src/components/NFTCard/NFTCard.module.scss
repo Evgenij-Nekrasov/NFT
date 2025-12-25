@@ -1,0 +1,137 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-5;
+  padding: 14px;
+  width: 281px;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  @include mobile {
+    width: 260px;
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  width: 253px;
+  height: 253px;
+
+  @include mobile {
+    width: 232px;
+    height: 232px;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: $radius-lg;
+}
+
+.timer {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-3;
+  padding: 10px 14px;
+  background-color: rgba(28, 29, 32, 0.35);
+  backdrop-filter: blur(2.35px);
+  border: 1.18px solid rgba(28, 29, 32, 0.08);
+  border-radius: 10px;
+  box-shadow: $shadow-timer;
+}
+
+.timerValue {
+  font-family: $font-poppins;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text-white;
+  line-height: 14px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  height: 94px;
+}
+
+.name {
+  font-family: $font-poppins;
+  font-size: $font-size-2xl;
+  font-weight: 600;
+  color: $color-text-primary;
+  line-height: 24px;
+  @include truncate;
+  max-width: 100%;
+}
+
+.bidSection {
+  @include flex-between;
+  width: 100%;
+}
+
+.bidInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.bidLabel {
+  font-family: $font-poppins;
+  font-size: $font-size-sm;
+  font-weight: 400;
+  color: $color-accent;
+  line-height: 14px;
+}
+
+.bidValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    font-family: $font-poppins;
+    font-size: 16.5px;
+    font-weight: 500;
+    color: $color-text-primary;
+    line-height: 24.7px;
+  }
+}
+
+.ethIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.bidButton {
+  @include flex-center;
+  width: 120px;
+  height: 50px;
+  background-color: $color-primary;
+  border-radius: $radius-md;
+
+  font-family: $font-poppins;
+  font-size: 14.1px;
+  font-weight: 600;
+  color: $color-text-white;
+  letter-spacing: 0.12px;
+  line-height: 21.2px;
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+}

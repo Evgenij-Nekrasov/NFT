@@ -1,0 +1,241 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: $z-fixed;
+  padding: 20px $spacing-4;
+  transition: all 0.3s ease;
+
+  @include tablet-up {
+    padding: 20px $spacing-10;
+  }
+
+  @include large-desktop {
+    padding: 20px calc((100% - $container-max) / 2);
+  }
+
+  &.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+}
+
+.logo {
+  @include flex-start;
+  gap: $spacing-2;
+  text-decoration: none;
+  z-index: $z-fixed + 1;
+}
+
+.logoImage {
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+}
+
+.logoText {
+  font-family: $font-poppins;
+  font-size: $font-size-3xl;
+  font-weight: 600;
+  color: $color-text-primary;
+  line-height: 39px;
+
+  @include mobile {
+    display: block;
+    font-size: $font-size-xl;
+  }
+}
+
+.nav {
+  margin-left: 50px;
+
+  @include mobile {
+    display: none;
+  }
+
+  @include tablet {
+    margin-left: 30px;
+  }
+}
+
+.navList {
+  @include flex-center;
+  gap: 50px;
+
+  @include tablet {
+    gap: 30px;
+  }
+}
+
+.navLink {
+  font-family: $font-inter;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  color: #5f5f5f;
+  line-height: 26.7px;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.actions {
+  margin-left: auto;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.connectBtn {
+  @include flex-center;
+  gap: $spacing-2;
+  background-color: $color-primary;
+  border-radius: $radius-lg;
+  padding: $spacing-4 $spacing-6;
+  width: 200px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: $radius-lg;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.7) 0%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  span {
+    font-family: $font-inter;
+    font-size: $font-size-base;
+    font-weight: 600;
+    color: $color-text-white;
+    line-height: 22px;
+  }
+
+  &:hover {
+    background-color: $color-primary-hover;
+  }
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: $spacing-2;
+  z-index: $z-fixed + 1;
+
+  @include mobile {
+    display: flex;
+  }
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $color-text-primary;
+    border-radius: $radius-full;
+    transition: all $transition-base;
+  }
+
+  &.active {
+    span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+  }
+}
+
+.mobileMenu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: $color-bg-main;
+  padding-top: 94px;
+  padding-bottom: 40px;
+  padding-left: $spacing-4;
+  padding-right: $spacing-4;
+  z-index: $z-fixed;
+
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.mobileMenuContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileMenuFooter {
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $spacing-6;
+}
+
+.mobileNavLink {
+  font-family: $font-inter;
+  font-size: $font-size-xl;
+  font-weight: 500;
+  color: #5f5f5f;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.mobileConnectBtn {
+  @include button-primary;
+  width: 100%;
+  max-width: 343px;
+  height: 60px;
+  font-size: $font-size-base;
+  font-weight: 600;
+}

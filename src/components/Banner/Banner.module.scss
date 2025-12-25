@@ -1,0 +1,182 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.banner {
+  padding: $spacing-20 0;
+
+  @include mobile {
+    padding: $spacing-12 0;
+  }
+
+  @include ultra-wide {
+    padding: 120px 0;
+    transform: scale(1.1);
+    transform-origin: top center;
+  }
+
+  @include display-2k {
+    padding: 160px 0;
+    transform: scale(1.25);
+    transform-origin: top center;
+  }
+}
+
+.container {
+  @include container;
+  position: relative;
+  background-color: $color-bg-dark;
+  border-radius: $radius-2xl;
+  min-height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+
+  @include mobile {
+    min-height: auto;
+    padding-bottom: $spacing-6;
+    flex-direction: column;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding: 36px 50px;
+  max-width: 500px;
+
+  @include tablet {
+    padding: 30px 36px;
+    max-width: 450px;
+  }
+
+  @include mobile {
+    padding: 24px 20px;
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+.title {
+  font-family: $font-poppins;
+  font-size: 45px;
+  font-weight: 600;
+  color: $color-text-white;
+  letter-spacing: 0.45px;
+  line-height: 48px;
+  margin-bottom: $spacing-2;
+  white-space: nowrap;
+
+  @include tablet {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  @include mobile {
+    font-size: 24px;
+    line-height: 30px;
+    white-space: normal;
+  }
+}
+
+.subtitle {
+  font-family: $font-poppins;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  color: #d4d4d4;
+  opacity: 0.6;
+  line-height: 22px;
+  margin-bottom: 32px;
+
+  @include tablet {
+    font-size: $font-size-base;
+    margin-bottom: 24px;
+  }
+
+  @include mobile {
+    font-size: $font-size-sm;
+    margin-bottom: 20px;
+  }
+}
+
+.buttons {
+  display: flex;
+  gap: $spacing-4;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-3;
+  }
+}
+
+.btnWhite {
+  @include button-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 50px;
+  font-size: $font-size-lg;
+
+  @include mobile {
+    width: 100%;
+    max-width: 200px;
+    height: 44px;
+  }
+}
+
+.btnOutline {
+  @include button-outline-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 50px;
+  font-size: $font-size-sm;
+
+  @include mobile {
+    width: 100%;
+    max-width: 200px;
+    height: 44px;
+  }
+}
+
+.imageWrapper {
+  position: absolute;
+  right: 31px;
+  top: 31px;
+  bottom: 31px;
+  width: 369px;
+
+  @include tablet {
+    width: 280px;
+    right: 20px;
+    top: 20px;
+    bottom: 20px;
+  }
+
+  @include mobile {
+    position: relative;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15.79px;
+
+  @include mobile {
+    border-radius: $radius-lg;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
