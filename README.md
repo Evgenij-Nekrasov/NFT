@@ -1,73 +1,73 @@
-# DiveSea - NFT Marketplace
+# DiveSea: NFT Marketplace
 
-Адаптивная страница NFT маркетплейса с интеграцией публичного API CoinGecko.
+A responsive NFT marketplace page built on the public CoinGecko API.
 
-## Технологии
+## Stack
 
-- **React 19** - библиотека для построения пользовательских интерфейсов
-- **TypeScript** - статическая типизация
-- **Redux Toolkit** - управление состоянием
-- **SCSS Modules** - препроцессор стилей с модулями
-- **Framer Motion** - анимации
-- **Vite** - сборщик проекта
-- **Axios** - HTTP-клиент
+- **React 19**: UI library
+- **TypeScript**: static typing
+- **Redux Toolkit**: state management
+- **SCSS Modules**: styles with modules
+- **Framer Motion**: animations
+- **Vite**: bundler
+- **Axios**: HTTP client
 
-## Функционал
+## Features
 
-- Адаптивная вёрстка (desktop / tablet / mobile)
-- Слайдер NFT карточек с поддержкой drag & swipe
-- Интеграция с CoinGecko API для получения списка NFT
-- Плавные анимации с использованием Framer Motion
-- Таймер обратного отсчёта на карточках аукциона
-- Генерация случайных ставок и времени окончания аукциона
+- Responsive layout (desktop / tablet / mobile)
+- NFT card slider with drag and swipe
+- CoinGecko API integration for the NFT list
+- Smooth animations with Framer Motion
+- Countdown timer on auction cards
+- Random bids and auction end times
 
-## Установка и запуск
+## Getting started
 
-### Локальная разработка
+### Local development
 
 ```bash
-# Установка зависимостей
+# Install dependencies
 npm install
 
-# Запуск dev-сервера
+# Start the dev server
 npm run dev
 
-# Сборка проекта
+# Build the project
 npm run build
 
-# Предпросмотр production-сборки
+# Preview the production build
 npm run preview
 ```
 
-### Запуск через Docker
+### With Docker
 
 ```bash
-# Сборка Docker образа
+# Build the image
 docker build -t nft-marketplace .
 
-# Запуск контейнера
+# Run the container
 docker run -p 80:80 nft-marketplace
 ```
 
-После запуска приложение будет доступно по адресу:
-- Локальная разработка: http://localhost:5173
+The app is then available at:
+- Local development: http://localhost:5173
 - Docker: http://localhost
 
 ## API
 
-Проект использует публичный API CoinGecko:
+The project uses the public CoinGecko API:
 - Endpoint: `https://api.coingecko.com/api/v3/nfts/list`
-- Используется поле `name` из ответа API
-- Изображения и данные о ставках генерируются на клиенте
+- It uses the `name` field from the response
+- Images and bid data are generated on the client
 
-## Дизайн
+## Design
 
-Дизайн основан на макете DiveSea NFT Marketplace с использованием:
-- Светлая цветовая схема (#F8F8F8 фон)
-- Шрифты: Poppins, Inter, Public Sans, Outfit
-- Карточки с тенями и анимациями при наведении
-- Градиентные blur-эффекты на изображениях
+Based on the DiveSea NFT Marketplace mock-up:
+- Light colour scheme (#F8F8F8 background)
+- Fonts: Poppins, Inter, Public Sans, Outfit
+- Cards with shadows and hover animations
+- Gradient blur effects on images
 
-## Автор
+## Author
 
-Evgenij Nekrasov
+Evgeny Nekrasov
